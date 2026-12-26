@@ -488,8 +488,8 @@ export function QuantumCore3DWebGL() {
       {/* Outer Holographic Ambient Glow Aura */}
       <div className="absolute inset-0 bg-gradient-to-tr from-[#9ed8ff]/15 via-[#cfae6e]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
-      {/* Cyber Frame Container */}
-      <div className="absolute inset-1 sm:inset-2 rounded-3xl border border-white/10 bg-[#07090e]/75 backdrop-blur-xl p-3 flex flex-col justify-between overflow-hidden shadow-[0_0_60px_rgba(158,216,255,0.12)]">
+      {/* Cyber Frame Container (kept dark in light mode for crisp 3D HUD contrast) */}
+      <div className="cli-terminal absolute inset-1 sm:inset-2 rounded-3xl border border-white/10 bg-[#07090e]/90 backdrop-blur-xl p-3 flex flex-col justify-between overflow-hidden shadow-[0_0_60px_rgba(158,216,255,0.12)]">
         
         {/* Top HUD Telemetry Ribbon */}
         <div className="flex items-center justify-between z-10 px-2 py-1">

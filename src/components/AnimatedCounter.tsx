@@ -29,7 +29,7 @@ export function AnimatedCounter({
   }, [inView, value, motionValue]);
 
   useEffect(() => {
-    return spring.on("change", (latest) => {
+    return spring.on("change", (latest: number) => {
       if (ref.current) {
         ref.current.textContent = `${prefix}${Math.round(latest)}${suffix}`;
       }

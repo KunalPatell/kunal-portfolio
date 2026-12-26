@@ -13,6 +13,7 @@ import {
   Bot,
   Terminal as TerminalIcon,
   Layers,
+  ArrowUpRight,
 } from "lucide-react";
 import { profile, resumeAction } from "@/lib/data";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
@@ -124,13 +125,13 @@ export function Hero() {
           {/* Action CTAs */}
           <div data-blur-in className="mt-9 flex flex-wrap gap-4">
             <Magnetic>
-              <CyberButton href="#ventures" icon={Layers}>
-                Explore Ventures
+              <CyberButton href="#projects" icon={ArrowRight}>
+                View Projects
               </CyberButton>
             </Magnetic>
             <Magnetic>
-              <CyberButton href="#projects" icon={ArrowRight}>
-                View Projects
+              <CyberButton href="#ai-lab" icon={Sparkles}>
+                AI Lab &amp; ATS
               </CyberButton>
             </Magnetic>
             <Magnetic>
@@ -140,11 +141,6 @@ export function Hero() {
                 icon={Download}
               >
                 {resume.label}
-              </CyberButton>
-            </Magnetic>
-            <Magnetic>
-              <CyberButton href="#ats-matcher" icon={Sparkles}>
-                ATS Matcher
               </CyberButton>
             </Magnetic>
           </div>
@@ -188,13 +184,21 @@ export function Hero() {
           </div>
         </div>
 
-        {/* High-Impact Numerical Stats Grid */}
+        {/* High-Impact Clickable Numerical Stats Grid */}
         <div
           data-blur-in="strong"
-          className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-white/5 pt-8"
+          className="blueprint-frame mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-white/5 pt-8"
         >
+            <span className="blueprint-crosshair -top-[6px] -left-[5px]" aria-hidden="true" />
+            <span className="blueprint-crosshair -bottom-[6px] -right-[5px]" aria-hidden="true" />
             {profile.metrics.slice(0, 4).map((s) => (
-              <div key={s.label} className="group rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-[#9ed8ff]/30">
+              <a
+                key={s.label}
+                href={s.href || "#projects"}
+                onClick={() => sound.playHover()}
+                className="group relative rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-[#9ed8ff]/40 hover:-translate-y-0.5 block"
+              >
+                <ArrowUpRight className="absolute right-3 top-3 h-3.5 w-3.5 text-white/25 transition-all group-hover:text-[#9ed8ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 <div className="font-display text-2xl font-bold text-[#cfae6e] group-hover:text-[#9ed8ff] transition-colors duration-300">
                   {s.value}
                 </div>
@@ -204,7 +208,7 @@ export function Hero() {
                 <div className="text-[9px] uppercase tracking-wider text-muted font-mono mt-0.5">
                   {s.detail}
                 </div>
-              </div>
+              </a>
             ))}
         </div>
       </div>

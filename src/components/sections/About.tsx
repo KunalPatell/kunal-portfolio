@@ -23,7 +23,7 @@ export function About() {
               <p key={i}>{p}</p>
             ))}
 
-            <div className="grid grid-cols-3 gap-4 pt-4">
+            <div className="grid grid-cols-2 gap-4 pt-4">
               {about.highlights.map((h) => (
                 <div
                   key={h.label}

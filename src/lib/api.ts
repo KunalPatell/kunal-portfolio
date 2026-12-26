@@ -85,7 +85,7 @@ export function semanticOfflineAnswer(query: string): string {
   }
 
   if (q.includes("sevenseed") || q.includes("startup") || q.includes("ventures") || q.includes("venture") || q.includes("multi-agent") || q.includes("langgraph")) {
-    return `**Sevenseed AI Venture Studio** is the multi-agent ecosystem engineered by Kunal that powers 9 autonomous production platforms:\n\n` +
+    return `**Sevenseed AI Venture Studio** is the multi-agent ecosystem engineered by Kunal that powers 7 specialized startup ventures from a shared hub:\n\n` +
       `• **Architecture**: LangGraph stateful multi-agent directed acyclic graphs (DAG), ChromaDB vector stores, and Groq LLaMA 3.3 70B inference (< 800ms latency).\n` +
       `• **Venture Portfolio**: Comonk AI (Career Tech), Sevenforce (Workforce CRM), Breakdown Factor (ConTech), AVPU (EdTech), Decode Forest (HealthTech), AVP Trust (Social Impact), and AVP Emart (E-Commerce).\n` +
       `• **BYOK Gateway**: Built-in zero-cost model allowing clients to plug in custom Groq/Gemini/OpenAI keys directly.\n\n` +

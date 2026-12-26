@@ -1,18 +1,12 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Marquee } from "@/components/Marquee";
+import { FloatingAIAssistant } from "@/components/FloatingAIAssistant";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Resume } from "@/components/sections/Resume";
-import { Skills } from "@/components/sections/Skills";
-import { WhatICanBuild } from "@/components/sections/WhatICanBuild";
 import { Experience } from "@/components/sections/Experience";
-import { VentureStudio } from "@/components/sections/VentureStudio";
 import { Projects } from "@/components/sections/Projects";
-import { VisionSandbox } from "@/components/sections/VisionSandbox";
-import { AtsMatcher } from "@/components/sections/AtsMatcher";
-import { AIAssistant } from "@/components/sections/AIAssistant";
-import { Certifications } from "@/components/sections/Certifications";
+import { OpenSourceSpotlight } from "@/components/sections/OpenSourceSpotlight";
+import { AILab } from "@/components/sections/AILab";
+import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -21,21 +15,15 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
-        <About />
         <Experience />
-        <VentureStudio />
         <Projects />
-        <VisionSandbox />
-        <AtsMatcher />
+        <OpenSourceSpotlight />
+        <AILab />
         <Skills />
-        <WhatICanBuild />
-        <AIAssistant />
-        <Resume />
-        <Certifications />
         <Contact />
       </main>
       <Footer />
+      <FloatingAIAssistant />
     </>
   );
 }
