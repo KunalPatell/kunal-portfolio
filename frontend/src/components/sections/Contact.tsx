@@ -1,7 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MapPin, Github, Linkedin, Send, Loader2, CheckCircle2, Copy, Check, ExternalLink } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  Send,
+  Loader2,
+  CheckCircle2,
+  Copy,
+  Check,
+  ExternalLink,
+  MessageCircle,
+  FileText,
+} from "lucide-react";
 import { isPlaceholderUrl, profile } from "@/lib/data";
 import { SectionHeading } from "@/components/SectionHeading";
 import { sound } from "@/lib/sound";
@@ -21,6 +35,7 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [feedbackMsg, setFeedbackMsg] = useState("");
   const [copiedDraft, setCopiedDraft] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -63,21 +78,21 @@ export function Contact() {
     setTimeout(() => setCopiedDraft(false), 2000);
   };
 
+  const copyEmail = () => {
+    navigator.clipboard.writeText(profile.email);
+    setCopiedEmail(true);
+    sound.playSuccess();
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
   const contactItems = [
-    { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}`, isEmail: true },
     { icon: Phone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
     { icon: MapPin, label: "Location", value: profile.location },
-    { icon: Linkedin, label: "LinkedIn", value: "in/kunalpatell", href: profile.socials.linkedin },
-    {
-      icon: Github,
-      label: "GitHub",
-      value: isPlaceholderUrl(profile.socials.github) ? "Coming soon" : "View profile",
-      href: isPlaceholderUrl(profile.socials.github) ? undefined : profile.socials.github,
-    },
     {
       icon: HuggingFaceIcon,
       label: "Hugging Face",
-      value: isPlaceholderUrl(profile.socials.huggingface) ? "Coming soon" : "View profile",
+      value: isPlaceholderUrl(profile.socials.huggingface) ? "Coming soon" : "Kunalptl777",
       href: isPlaceholderUrl(profile.socials.huggingface) ? undefined : profile.socials.huggingface,
     },
   ];
@@ -88,21 +103,83 @@ export function Contact() {
         <SectionHeading
           eyebrow="Contact"
           title={<>Let&apos;s build something intelligent</>}
-          description="Open to AI engineering roles, automation projects, and collaborations."
+          description="Open to AI engineering roles, automation projects, and collaborations. Reach out via WhatsApp, email, or the quick form below."
         />
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
           <div data-blur-in className="space-y-4">
+            {/* Zero-friction 2x2 Quick Action Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => sound.playClick()}
+                className="keep-white flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-all shadow-lg shadow-emerald-600/20"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => sound.playClick()}
+                className="glass-card flex items-center justify-center gap-2 px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/90 hover:border-[#9ed8ff]/40 hover:text-[#9ed8ff] transition-all"
+              >
+                <FileText className="h-4 w-4 text-[#9ed8ff]" />
+                Resume
+              </a>
+              <a
+                href={profile.socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => sound.playClick()}
+                className="glass-card flex items-center justify-center gap-2 px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/90 hover:border-[#9ed8ff]/40 hover:text-[#9ed8ff] transition-all"
+              >
+                <Linkedin className="h-4 w-4 text-[#9ed8ff]" />
+                LinkedIn
+              </a>
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => sound.playClick()}
+                className="glass-card flex items-center justify-center gap-2 px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/90 hover:border-[#9ed8ff]/40 hover:text-[#9ed8ff] transition-all"
+              >
+                <Github className="h-4 w-4 text-[#9ed8ff]" />
+                GitHub
+              </a>
+            </div>
+
             {contactItems.map((c) => {
               const inner = (
-                <div className="glass-card flex items-center gap-4 p-4 hover:border-[#9ed8ff]/30 transition-all duration-300">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#9ed8ff]/10 text-[#9ed8ff] border border-[#9ed8ff]/20 shadow-[0_0_10px_rgba(158,216,255,0.15)]">
-                    <c.icon className="h-5 w-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[9px] uppercase tracking-widest text-[#9ed8ff]/70">{c.label}</p>
-                    <p className="truncate font-mono text-xs text-white uppercase tracking-wider mt-0.5">{c.value}</p>
+                <div className="glass-card flex items-center justify-between gap-3 p-4 hover:border-[#9ed8ff]/30 transition-all duration-300">
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#9ed8ff]/10 text-[#9ed8ff] border border-[#9ed8ff]/20 shadow-[0_0_10px_rgba(158,216,255,0.15)]">
+                      <c.icon className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#9ed8ff]/70">{c.label}</p>
+                      <p className="truncate font-mono text-xs text-white tracking-wider mt-0.5">{c.value}</p>
+                    </div>
                   </div>
+
+                  {c.isEmail && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        copyEmail();
+                      }}
+                      className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/70 hover:border-[#9ed8ff]/40 hover:text-[#9ed8ff] transition-colors"
+                      title="Copy email address"
+                    >
+                      {copiedEmail ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                      {copiedEmail ? "Copied" : "Copy"}
+                    </button>
+                  )}
                 </div>
               );
               return c.href ? (

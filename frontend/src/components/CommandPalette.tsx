@@ -18,9 +18,12 @@ import {
   Layers,
   Briefcase,
   Code2,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { projects, profile, navLinks } from "@/lib/data";
 import { sound } from "@/lib/sound";
+import { getActiveTheme, toggleTheme, type ThemeMode } from "@/components/ThemeToggle";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -38,6 +41,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
   const [soundActive, setSoundActive] = useState(sound.isEnabled());
+  const [theme, setTheme] = useState<ThemeMode>("dark");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -45,6 +49,7 @@ export function CommandPalette({
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 80);
       setSelectedIndex(0);
+      setTheme(getActiveTheme());
       sound.playScan();
     }
   }, [isOpen]);
@@ -54,8 +59,16 @@ export function CommandPalette({
       const custom = e as CustomEvent<boolean>;
       setSoundActive(custom.detail !== undefined ? custom.detail : sound.isEnabled());
     };
+    const handleThemeChanged = (e: Event) => {
+      const custom = e as CustomEvent<ThemeMode>;
+      setTheme(custom.detail || getActiveTheme());
+    };
     window.addEventListener("sound-toggled", handleSoundToggled);
-    return () => window.removeEventListener("sound-toggled", handleSoundToggled);
+    window.addEventListener("theme-changed", handleThemeChanged);
+    return () => {
+      window.removeEventListener("sound-toggled", handleSoundToggled);
+      window.removeEventListener("theme-changed", handleThemeChanged);
+    };
   }, []);
 
   const toggleSound = () => {
@@ -80,6 +93,27 @@ export function CommandPalette({
       action: () => {
         window.open(profile.resumeUrl, "_blank");
         onClose();
+      },
+    },
+    {
+      id: "action-theme",
+      title: theme === "dark" ? "Switch to Blueprint Light Mode" : "Switch to Cyber Dark Mode",
+      category: "Quick Action",
+      icon: theme === "dark" ? Sun : Moon,
+      action: () => {
+        sound.playClick();
+        setTheme(toggleTheme());
+        onClose();
+      },
+    },
+    {
+      id: "action-ask-ai",
+      title: "Open Ask Kunal AI Assistant",
+      category: "Quick Action",
+      icon: Bot,
+      action: () => {
+        onClose();
+        window.dispatchEvent(new Event("open-ask-ai"));
       },
     },
     {

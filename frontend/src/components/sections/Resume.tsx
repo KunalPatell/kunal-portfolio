@@ -1,7 +1,7 @@
 "use client";
 
-import { Download, FileText, GraduationCap, Award, Briefcase, CheckCircle2 } from "lucide-react";
-import { resume, resumeAction } from "@/lib/data";
+import { Download, FileText, GraduationCap, Award, Briefcase, Languages, MapPin } from "lucide-react";
+import { profile, resume, resumeAction } from "@/lib/data";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CyberButton } from "@/components/CyberButton";
 import { sound } from "@/lib/sound";
@@ -41,7 +41,7 @@ export function Resume() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3 items-start">
           {resume.map((sec, i) => {
             const Icon = getSectionIcon(sec.title);
             return (
@@ -104,6 +104,40 @@ export function Resume() {
               </div>
             );
           })}
+        </div>
+
+        {/* Languages & Base Row */}
+        <div
+          data-blur-in="subtle"
+          className="mt-6 grid gap-4 sm:grid-cols-2 border-t border-white/5 pt-6"
+        >
+          <div className="glass-card flex items-center gap-4 px-5 py-4">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#9ed8ff]/25 bg-[#9ed8ff]/10 text-[#9ed8ff]">
+              <Languages className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
+                Languages
+              </p>
+              <p className="mt-0.5 font-mono text-xs font-semibold text-white">
+                {profile.languages.join(" · ")}
+              </p>
+            </div>
+          </div>
+
+          <div className="glass-card flex items-center gap-4 px-5 py-4">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#cfae6e]/25 bg-[#cfae6e]/10 text-[#cfae6e]">
+              <MapPin className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
+                Location &amp; Availability
+              </p>
+              <p className="mt-0.5 font-mono text-xs font-semibold text-white">
+                {profile.location} · Open to Remote &amp; Hybrid
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -439,4 +439,283 @@ html.lenis body {
   animation: hologram-pulse 4s ease-in-out infinite;
 }
 
+/* Blueprint crosshair corner accents */
+.blueprint-frame {
+  position: relative;
+}
+.blueprint-crosshair {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 5;
+}
+.blueprint-crosshair::before,
+.blueprint-crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(158, 216, 255, 0.45);
+}
+.blueprint-crosshair::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+.blueprint-crosshair::after {
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 1px;
+}
+
+/* Always-dark terminal card for CLI install/clone snippets */
+.cli-terminal {
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  box-shadow: 0 20px 45px -20px rgba(2, 6, 23, 0.55);
+}
+
+/* =========================================================================
+   Blueprint Light Mode (activated via <html class="light">)
+   Clean engineering-blueprint palette with crisp navy ink & royal blue accents
+   ========================================================================= */
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #fafcff;
+  color: #0f172a;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 28%, rgba(56, 189, 248, 0.08), transparent 45%);
+  background-size: 48px 48px, 48px 48px, auto, auto;
+  background-attachment: scroll, scroll, fixed, fixed;
+}
+
+html.light .blueprint-crosshair::before,
+html.light .blueprint-crosshair::after {
+  background: rgba(29, 78, 216, 0.45);
+}
+
+/* Soften dark-mode ambient canvases & hide heavy grain in light mode */
+html.light canvas {
+  opacity: 0.22;
+}
+
+html.light [class*="bg-[#050505]"]:not(.cli-terminal):not(.cli-terminal *) {
+  background-color: rgba(250, 252, 255, 0.92);
+}
+
+html.light section[class*="bg-[#050505]"] {
+  background-color: transparent;
+}
+
+html.light section#home,
+html.light section#open-source,
+html.light footer {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+html.light header {
+  background-color: rgba(250, 252, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.16);
+}
+
+html.light .glass-card::before {
+  background: radial-gradient(
+    280px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(37, 99, 235, 0.08),
+    transparent 80%
+  );
+}
+
+html.light .glass-card:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 16px 38px -18px rgba(37, 99, 235, 0.18);
+}
+
+/* Surfaces */
+html.light [class*="bg-[#080a0f]"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="bg-[#0a0d14]"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="bg-[#0b0e14]"]:not(.cli-terminal):not(.cli-terminal *) {
+  background-color: #ffffff;
+}
+
+html.light [class*="bg-white/5"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="bg-white/[0.02]"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="bg-white/[0.03]"]:not(.cli-terminal):not(.cli-terminal *) {
+  background-color: rgba(241, 245, 249, 0.85);
+}
+
+html.light [class*="bg-white/10"]:not(.cli-terminal):not(.cli-terminal *) {
+  background-color: rgba(226, 232, 240, 0.85);
+}
+
+html.light [class*="from-[#050505]"] {
+  --tw-gradient-from: #fafcff var(--tw-gradient-from-position);
+  --tw-gradient-stops: var(--tw-gradient-from), transparent var(--tw-gradient-to-position);
+}
+
+/* Borders */
+html.light [class*="border-white/5"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="border-white/10"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="border-white/15"]:not(.cli-terminal):not(.cli-terminal *),
+html.light [class*="border-white/20"]:not(.cli-terminal):not(.cli-terminal *) {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Typography */
+html.light .text-white:not(.keep-white):not(.cli-terminal):not(.cli-terminal *):not(.btn-primary),
+html.light .text-white\/95:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/90:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/85:not(.keep-white):not(.cli-terminal):not(.cli-terminal *) {
+  color: #0f172a;
+}
+
+html.light .text-white\/80:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/75:not(.keep-white):not(.cli-terminal):not(.cli-terminal *) {
+  color: #1e293b;
+}
+
+html.light .text-white\/70:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/65:not(.keep-white):not(.cli-terminal):not(.cli-terminal *) {
+  color: #334155;
+}
+
+html.light .text-white\/60:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/55:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/50:not(.keep-white):not(.cli-terminal):not(.cli-terminal *) {
+  color: #475569;
+}
+
+html.light .text-white\/45:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/40:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/35:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/30:not(.keep-white):not(.cli-terminal):not(.cli-terminal *),
+html.light .text-white\/25:not(.keep-white):not(.cli-terminal):not(.cli-terminal *) {
+  color: #64748b;
+}
+
+html.light .text-muted:not(.cli-terminal *) {
+  color: #475569;
+}
+
+/* Accent remap: cyber ice-blue -> blueprint royal blue, champagne gold -> warm bronze */
+html.light [class*="text-[#9ed8ff]"]:not(.cli-terminal):not(.cli-terminal *) {
+  color: #1d4ed8;
+}
+
+html.light [class*="text-[#cfae6e]"]:not(.cli-terminal):not(.cli-terminal *) {
+  color: #b45309;
+}
+
+html.light [class*="bg-[#9ed8ff]"]:not(.cli-terminal):not(.cli-terminal *) {
+  background-color: rgba(37, 99, 235, 0.1);
+}
+
+html.light [class*="border-[#9ed8ff]"]:not(.cli-terminal):not(.cli-terminal *) {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+html.light [class*="bg-[#cfae6e]"]:not(.cli-terminal):not(.cli-terminal *) {
+  background-color: rgba(180, 83, 9, 0.08);
+}
+
+html.light [class*="border-[#cfae6e]"]:not(.cli-terminal):not(.cli-terminal *) {
+  border-color: rgba(180, 83, 9, 0.28);
+}
+
+html.light .text-emerald-400:not(.cli-terminal *):not(.keep-white),
+html.light .text-emerald-300:not(.cli-terminal *):not(.keep-white) {
+  color: #047857;
+}
+
+html.light .text-violet-400:not(.cli-terminal *):not(.keep-white),
+html.light .text-violet-300:not(.cli-terminal *):not(.keep-white) {
+  color: #6d28d9;
+}
+
+html.light .text-amber-300:not(.cli-terminal *):not(.keep-white),
+html.light .text-amber-200:not(.cli-terminal *):not(.keep-white) {
+  color: #b45309;
+}
+
+html.light .eyebrow {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #1d4ed8;
+}
+
+html.light .cyber-button .bg {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+html.light .cyber-button:hover .bg {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.55);
+}
+
+html.light .cyber-button .glyphs {
+  color: #1d4ed8;
+}
+
+html.light .cyber-button:hover .glyphs {
+  color: #1e3a8a;
+}
+
+html.light .cyber-button .outline:before {
+  background: linear-gradient(90deg, transparent 0%, #2563eb 50%, transparent 100%);
+}
+
+html.light .cyber-button .glyphs svg {
+  filter: none;
+}
+
+html.light .preloader {
+  background: #fafcff;
+}
+
+html.light .preloader-name {
+  color: #0f172a;
+}
+
+html.light .preloader-bar {
+  background: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+html.light input:not(.cli-terminal *)::placeholder,
+html.light textarea:not(.cli-terminal *)::placeholder {
+  color: #94a3b8;
+}
+
+
 

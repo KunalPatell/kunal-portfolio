@@ -7,9 +7,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { EntranceAnimator } from "@/components/EntranceAnimator";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { GlowEffectInitializer } from "@/components/GlowEffectInitializer";
-import { CustomCursor } from "@/components/CustomCursor";
 import { NeuralSynapse2D } from "@/components/NeuralSynapse2D";
-import { Preloader } from "@/components/Preloader";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -80,12 +78,21 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} ${michroma.variable} dark`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrains.variable} ${michroma.variable} dark`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('theme')==='light'){var r=document.documentElement;r.classList.remove('dark');r.classList.add('light');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <SmoothScrollProvider>
-          <Preloader />
           <GlowEffectInitializer />
-          <CustomCursor />
           <NeuralSynapse2D />
           <EntranceAnimator />
           <ScrollProgress />

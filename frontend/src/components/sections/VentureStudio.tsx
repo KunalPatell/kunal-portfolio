@@ -39,7 +39,7 @@ export function VentureStudio() {
               Architecting <span className="text-[#9ed8ff] drop-shadow-[0_0_8px_rgba(158,216,255,0.4)]">Autonomous AI Startups</span>
             </>
           }
-          description="As Lead AI Engineer for the Sevenseed Studio ecosystem, I architected the multi-agent backend, vector RAG backbone, and specialized inference engines powering 7 enterprise software ventures."
+          description="As Lead AI Engineer for the Sevenseed Studio ecosystem, I architected the shared multi-agent backend, vector RAG backbone, and specialized inference engines powering the Sevenseed hub plus 7 vertical startup ventures."
         />
 
         {/* Studio Architecture Flow Overview */}

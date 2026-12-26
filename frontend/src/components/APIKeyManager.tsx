@@ -74,7 +74,7 @@ export function APIKeyManager({ isOpen, onClose }: APIKeyManagerProps) {
             <div className="mb-5 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3.5 text-xs text-blue-300 flex items-start gap-2.5">
               <Info className="h-4 w-4 shrink-0 text-blue-400 mt-0.5" />
               <p className="leading-relaxed">
-                All 7 ventures (Sevenseed, Comonk, Sevenforce, AVPU, Decode Forest, Breakdown Factor, AVP Trust, AVP Emart) are completely free. Your API keys are stored <strong>strictly in your browser&apos;s localStorage</strong> and sent directly in HTTP headers to run models.
+                Sevenseed and all 7 ventures (Comonk, Sevenforce, AVPU, Decode Forest, Breakdown Factor, AVP Trust, AVP Emart) are completely free. Your API keys are stored <strong>strictly in your browser&apos;s localStorage</strong> and sent directly in HTTP headers to run models.
               </p>
             </div>
 

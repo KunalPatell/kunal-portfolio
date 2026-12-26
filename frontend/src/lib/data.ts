@@ -11,7 +11,9 @@ export const profile = {
     "AI Engineer with an MSc in AI & Machine Learning. Specialized in multi-agent LLM orchestration (LangGraph, Groq LLaMA 3.3 70B, OpenAI, Gemini), RAG vector search pipelines, custom YOLOv8 computer vision models, and automated FastAPI backends with 40%+ efficiency gains.",
   email: "imkunalpatell@gmail.com",
   phone: "+91 84908 61586",
+  whatsapp: "https://wa.me/918490861586?text=Hi%20Kunal%2C%20I%20saw%20your%20AI%20Engineer%20portfolio%20and%20would%20love%20to%20connect.",
   location: "Ahmedabad, Gujarat, India",
+  languages: ["English", "Gujarati", "Hindi"],
   resumeUrl: "/resume.pdf",
   resumeAvailable: true,
   executiveSummary:
@@ -23,12 +25,12 @@ export const profile = {
     portfolio: "https://kunal-portfolio-kunalpatells-projects.vercel.app",
   },
   metrics: [
-    { value: "9+", label: "Production AI Platforms", detail: "End-to-end SaaS & AI apps" },
-    { value: "40%+", label: "Manual Effort Reduction", detail: "Across enterprise operations" },
-    { value: "120+", label: "Engineering Hours / Mo Saved", detail: "Through automated agents" },
-    { value: "98%", label: "OCR & Extraction Accuracy", detail: "Sub-second turnaround" },
-    { value: "-35%", label: "Model Inference Latency", detail: "Optimized FastAPI endpoints" },
-    { value: "99.8%", label: "Workflow Reliability", detail: "Background task uptime" },
+    { value: "9+", label: "Production AI Platforms", detail: "End-to-end SaaS & AI apps", href: "#projects" },
+    { value: "40%+", label: "Manual Effort Reduction", detail: "Across enterprise operations", href: "#experience" },
+    { value: "120+", label: "Engineering Hours / Mo Saved", detail: "Through automated agents", href: "#projects" },
+    { value: "98%", label: "OCR & Extraction Accuracy", detail: "Sub-second turnaround", href: "#open-source" },
+    { value: "-35%", label: "Model Inference Latency", detail: "Optimized FastAPI endpoints", href: "#experience" },
+    { value: "99.8%", label: "Workflow Reliability", detail: "Background task uptime", href: "#projects" },
   ],
 };
 
@@ -228,6 +230,7 @@ export type Project = {
   image: string;
   accent: string;
   isStartupVenture?: boolean;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -263,13 +266,14 @@ export const projects: Project[] = [
     huggingFaceUrl: "https://huggingface.co/Kunalptl777",
     accent: "from-red-500/20 to-amber-400/10",
     image: "/projects/rakshak-ai.svg",
+    featured: true,
   },
   {
     id: "sevenseed-platform",
     title: "Sevenseed Ecosystem",
     category: "AI Venture Studio & Multi-Agent Hub",
     description:
-      "AI-native venture studio platform orchestrating 9 autonomous startup ventures across edtech, healthtech, contech, career guidance, and social impact. Features a shared vector RAG + multi-agent LangGraph backend, sub-second Groq LLaMA 3.3 70B inference, and Bring-Your-Own-Key (BYOK) zero-cost architecture.",
+      "AI-native venture studio platform orchestrating 7 specialized startup ventures across edtech, healthtech, contech, career guidance, e-commerce, automation, and social impact. Features a shared vector RAG + multi-agent LangGraph backend, sub-second Groq LLaMA 3.3 70B inference, and Bring-Your-Own-Key (BYOK) zero-cost architecture.",
     architecture: [
       "LangGraph stateful multi-agent DAG engine orchestrating cross-venture tools",
       "ChromaDB persistent vector store for unified knowledge retrieval",
@@ -277,7 +281,7 @@ export const projects: Project[] = [
       "Dockerized microservice deployment with 99.8% background uptime"
     ],
     impactMetrics: [
-      { label: "Integrated Startups", value: "9 Ventures" },
+      { label: "Integrated Startups", value: "7 Ventures" },
       { label: "Inference Latency", value: "< 800ms" },
       { label: "Client Cost Overhead", value: "$0 (BYOK)" },
     ],
@@ -295,6 +299,7 @@ export const projects: Project[] = [
     accent: "from-violet-500/20 to-emerald-400/10",
     image: "/projects/rag-assistant.svg",
     isStartupVenture: true,
+    featured: true,
   },
   {
     id: "comonk-ai",
@@ -327,6 +332,7 @@ export const projects: Project[] = [
     accent: "from-purple-500/20 to-indigo-400/10",
     image: "/projects/rag-assistant.svg",
     isStartupVenture: true,
+    featured: true,
   },
   {
     id: "sevenforce",
@@ -358,6 +364,7 @@ export const projects: Project[] = [
     accent: "from-blue-500/20 to-cyan-400/10",
     image: "/projects/ai-automation-agents.svg",
     isStartupVenture: true,
+    featured: true,
   },
   {
     id: "breakdown-factor",
@@ -389,6 +396,7 @@ export const projects: Project[] = [
     accent: "from-amber-500/20 to-orange-400/10",
     image: "/projects/lcb-face-matcher.svg",
     isStartupVenture: true,
+    featured: true,
   },
   {
     id: "avpu",
@@ -543,6 +551,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/KunalPatell/lcb-face-matcher",
     accent: "from-cyan-500/20 to-blue-400/10",
     image: "/projects/lcb-face-matcher.svg",
+    featured: true,
   },
   {
     id: "face-mask-detection",
@@ -614,22 +623,75 @@ export const certifications: { title: string; tag: string; issuer?: string }[] =
 ];
 
 export const navLinks = [
-  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Ventures", href: "#ventures" },
   { label: "Projects", href: "#projects" },
-  { label: "ATS Matcher", href: "#ats-matcher" },
+  { label: "Open Source", href: "#open-source" },
+  { label: "AI Lab", href: "#ai-lab" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const aiSuggestions = [
-  "Explain Kunal's 9-startup Sevenseed multi-agent architecture",
+  "Explain Kunal's 7-venture Sevenseed multi-agent architecture",
   "How does Rakshak AI generate FIR legal codes with BNS?",
   "What was Kunal's impact at Capermint and Elite Workforce?",
   "Show Computer Vision and YOLOv8 defect detection projects",
   "Why hire Kunal Patel as an AI / Automation Engineer?",
 ];
+
+export const openSourceSpotlight = {
+  eyebrow: "Open-Source & Hugging Face",
+  title: "Rakshak AI & Live ML Spaces",
+  description: [
+    "Open-source public safety suite uniting BNS/IPC legal Vector RAG, cybercrime scam analysis, and real-time YOLOv8 / OpenCV vision pipelines inside a single FastAPI + Next.js stack.",
+    "Alongside the repository, three standalone Computer Vision and BI apps are deployed publicly on Hugging Face Spaces for instant browser testing — zero local setup required.",
+  ],
+  githubUrl: "https://github.com/KunalPatell/rakshak-ai",
+  huggingFaceUrl: "https://huggingface.co/Kunalptl777",
+  commands: [
+    {
+      id: "clone",
+      label: "git clone",
+      caption: "Clone Rakshak AI repository",
+      command: "git clone https://github.com/KunalPatell/rakshak-ai.git",
+    },
+    {
+      id: "docker",
+      label: "docker",
+      caption: "Run portfolio container locally",
+      command: "docker build -t kunal-portfolio . && docker run -p 7860:7860 kunal-portfolio",
+    },
+    {
+      id: "hf",
+      label: "hf space",
+      caption: "Clone LCB Face Matcher Space",
+      command: "git clone https://huggingface.co/spaces/Kunalptl777/lcb-face-matcher",
+    },
+  ],
+  spaces: [
+    {
+      title: "LCB Face Matcher",
+      tag: "Biometrics · 512-D",
+      desc: "Deep facial embedding similarity matcher with adjustable confidence thresholds.",
+      url: "https://huggingface.co/spaces/Kunalptl777/lcb-face-matcher",
+      repoUrl: "https://github.com/KunalPatell/lcb-face-matcher",
+    },
+    {
+      title: "Face Mask & PPE Detection",
+      tag: "PyTorch · 30+ FPS",
+      desc: "Real-time dual-class mask compliance detector for live webcam & video streams.",
+      url: "https://huggingface.co/spaces/Kunalptl777/face-mask-detection",
+      repoUrl: "https://github.com/KunalPatell/mask-detection",
+    },
+    {
+      title: "Bestseller Analytics",
+      tag: "Pandas · Plotly",
+      desc: "Interactive BI dashboard over 50,000+ consumer records and pricing trends.",
+      url: "https://huggingface.co/spaces/Kunalptl777/bestseller-analytics",
+      repoUrl: "https://github.com/KunalPatell/bestseller-analytics",
+    },
+  ],
+};
 
 // ATS Matcher Presets
 export const atsPresets = [
@@ -674,12 +736,22 @@ export function resumeAction() {
   };
 }
 
-export const experiences = [
+export type ExperienceItem = {
+  role: string;
+  company: string;
+  period: string;
+  metrics: string;
+  isCurrent?: boolean;
+  highlights: string[];
+};
+
+export const experiences: ExperienceItem[] = [
   {
     role: "AI-ML Engineer",
     company: "Capermint Technology, Ahmedabad",
     period: "May 2026 – Present",
     metrics: "-35% Inference Latency | +22% Retention",
+    isCurrent: true,
     highlights: [
       "Architected real-time AI/ML game engines & dynamic NPC interaction behaviors, reducing inference latency by 35% on mobile and web platforms.",
       "Engineered telemetry-driven data pipelines and automated user engagement scoring models, increasing D1 user retention by 22%.",
