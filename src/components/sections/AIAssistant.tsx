@@ -6,6 +6,7 @@ import { Sparkles, Send, Bot, User, Loader2, Key, ShieldCheck, RefreshCcw } from
 import { aiSuggestions, profile } from "@/lib/data";
 import { askKunalAI, getStoredApiKeys, type ChatMessage } from "@/lib/api";
 import { SectionHeading } from "@/components/SectionHeading";
+import { RichText } from "@/components/RichText";
 import { sound } from "@/lib/sound";
 
 const GREETING: ChatMessage = {
@@ -127,10 +128,10 @@ export function AIAssistant() {
                     className={`max-w-[82%] rounded-2xl px-4 py-3 font-mono text-xs leading-relaxed ${
                       m.role === "user"
                         ? "bg-[#9ed8ff]/10 border border-[#9ed8ff]/20 text-white"
-                        : "border border-white/5 bg-white/[0.02] text-white/90 whitespace-pre-line"
+                        : "border border-white/5 bg-white/[0.02] text-white/90"
                     }`}
                   >
-                    {m.content}
+                    {m.role === "assistant" ? <RichText content={m.content} /> : m.content}
                   </div>
                 </motion.div>
               ))}

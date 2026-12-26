@@ -14,11 +14,11 @@ interface RadarBlip {
 }
 
 const BLIPS: RadarBlip[] = [
-  { id: "agentic", name: "Multi-Agent Systems", category: "LangGraph · Sevenforce", angle: 0.85, distance: 0.68, strength: 0.96, pulse: 0 },
-  { id: "vision", name: "Computer Vision", category: "YOLOv8 · Real-Time Edge", angle: 2.35, distance: 0.78, strength: 0.94, pulse: 0 },
-  { id: "fastapi", name: "FastAPI & LLMs", category: "Async Microservices", angle: 3.95, distance: 0.62, strength: 0.98, pulse: 0 },
-  { id: "automation", name: "Enterprise Automation", category: "n8n · Scaled Workflows", angle: 5.4, distance: 0.72, strength: 0.92, pulse: 0 },
-  { id: "rag", name: "Hybrid RAG & Vectors", category: "Qdrant · Embeddings", angle: 1.6, distance: 0.48, strength: 0.90, pulse: 0 },
+  { id: "agentic", name: "Multi-Agent Systems", category: "LangGraph · Sevenforce", angle: 0.65, distance: 0.62, strength: 0.96, pulse: 0 },
+  { id: "vision", name: "Computer Vision", category: "YOLOv8 · Real-Time Edge", angle: 2.35, distance: 0.68, strength: 0.94, pulse: 0 },
+  { id: "fastapi", name: "FastAPI & LLMs", category: "Async Microservices", angle: 3.75, distance: 0.58, strength: 0.98, pulse: 0 },
+  { id: "automation", name: "n8n Automation", category: "Scaled Workflows", angle: 5.35, distance: 0.65, strength: 0.92, pulse: 0 },
+  { id: "rag", name: "Hybrid RAG & Vectors", category: "ChromaDB · Embeddings", angle: 1.55, distance: 0.36, strength: 0.90, pulse: 0 },
 ];
 
 export function CyberRadar2D() {
@@ -157,11 +157,14 @@ export function CyberRadar2D() {
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Label annotation
+        // Label annotation (flip inward on right half so labels never clip at edge)
+        const onRight = Math.cos(blip.angle) > 0.15;
         ctx.font = "9px monospace";
-        ctx.fillStyle = isPinged ? "#ffffff" : "rgba(158, 216, 255, 0.6)";
-        ctx.fillText(blip.name, bx + 7, by + 3);
+        ctx.textAlign = onRight ? "right" : "left";
+        ctx.fillStyle = isPinged ? "#ffffff" : "rgba(158, 216, 255, 0.78)";
+        ctx.fillText(blip.name, onRight ? bx - 7 : bx + 7, by + 3);
       });
+      ctx.textAlign = "left";
 
       // Center antenna hub
       ctx.beginPath();
@@ -181,7 +184,7 @@ export function CyberRadar2D() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-[340px] aspect-square rounded-2xl border border-white/10 bg-[#07090e]/80 backdrop-blur-xl p-3 flex flex-col justify-between overflow-hidden shadow-[0_0_40px_rgba(158,216,255,0.06)]">
+    <div className="cli-terminal relative w-full max-w-[340px] aspect-square rounded-2xl border border-white/10 bg-[#07090e]/85 backdrop-blur-xl p-3 flex flex-col justify-between overflow-hidden shadow-[0_0_40px_rgba(158,216,255,0.06)]">
       {/* HUD Header */}
       <div className="flex items-center justify-between z-10 px-2">
         <div className="flex items-center gap-2">

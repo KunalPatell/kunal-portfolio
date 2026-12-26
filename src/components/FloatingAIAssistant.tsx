@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Send, Bot, User, Loader2, ShieldCheck, X } from "lucide-react";
 import { aiSuggestions, profile } from "@/lib/data";
 import { askKunalAI, getStoredApiKeys, type ChatMessage } from "@/lib/api";
+import { RichText } from "@/components/RichText";
 import { sound } from "@/lib/sound";
 
 const GREETING: ChatMessage = {
@@ -162,10 +163,10 @@ export function FloatingAIAssistant() {
                     className={`max-w-[82%] rounded-xl px-3 py-2 font-mono text-[11px] leading-relaxed ${
                       m.role === "user"
                         ? "bg-[#9ed8ff]/10 border border-[#9ed8ff]/25 text-white"
-                        : "border border-white/10 bg-white/[0.03] text-white/85 whitespace-pre-line"
+                        : "border border-white/10 bg-white/[0.03] text-white/85"
                     }`}
                   >
-                    {m.content}
+                    {m.role === "assistant" ? <RichText content={m.content} /> : m.content}
                   </div>
                 </div>
               ))}
@@ -183,15 +184,15 @@ export function FloatingAIAssistant() {
             </div>
 
             {/* Quick suggestions */}
-            <div className="flex gap-1.5 overflow-x-auto px-4 pb-2.5 pt-2 border-t border-white/5">
+            <div className="flex flex-wrap gap-1.5 px-4 pb-2.5 pt-2 border-t border-white/5">
               {aiSuggestions.slice(0, 3).map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => send(s)}
-                  className="shrink-0 rounded-lg border border-[#9ed8ff]/20 bg-[#9ed8ff]/5 px-2.5 py-1 font-mono text-[10px] text-[#9ed8ff] hover:bg-[#9ed8ff]/15 transition-colors"
+                  className="rounded-lg border border-[#9ed8ff]/20 bg-[#9ed8ff]/5 px-2.5 py-1 font-mono text-[10px] text-[#9ed8ff] hover:bg-[#9ed8ff]/15 transition-colors text-left"
                 >
-                  {s.length > 34 ? `${s.slice(0, 34)}…` : s}
+                  {s.length > 32 ? `${s.slice(0, 32)}…` : s}
                 </button>
               ))}
             </div>

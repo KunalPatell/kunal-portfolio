@@ -62,7 +62,7 @@ Key Facts:
   8. AVP Charitable Trust (AI beneficiary matching and 80G tax PDF generator).
   9. AVP Emart (4-store price comparator across Amazon, Flipkart, Reliance, Snapdeal).
   10. LCB Face Matcher & Face Mask Detection (Biometric CV on Hugging Face).
-- Contact: websitekunal@gmail.com, Phone: +91 84908 61586, Location: Ahmedabad, India.
+- Contact: imkunalpatell@gmail.com, Phone: +91 84908 61586, Location: Ahmedabad, India.
 - Live Demos: Render (https://sevenseed.onrender.com) and Hugging Face (https://huggingface.co/Kunalptl777).
 
 Tone: Friendly, concise, professional, technically accurate. Refer to Kunal in the 3rd person. Include relevant metrics when applicable.
@@ -282,34 +282,34 @@ export async function askKunalAI(
     }
   }
 
-  // 4. Try Next.js API route or configured remote backend
-  const chatEndpoint = API_BASE ? `${API_BASE}/api/assistant/chat` : "/api/assistant/chat";
+  // 4. Try same-origin Next.js API route first (always available on Vercel, avoids sleeping external Space 503s)
   try {
-    const res = await fetch(chatEndpoint, {
+    const localRes = await fetch("/api/assistant/chat", {
       method: "POST",
       headers: getByokHeaders(),
       body: JSON.stringify({ message, history }),
     });
-    if (res.ok) {
-      const data = (await res.json()) as { reply: string };
+    if (localRes.ok) {
+      const data = (await localRes.json()) as { reply: string };
       if (data.reply) return data.reply;
     }
   } catch {
-    // If configured external API failed, attempt local Next.js route if different
-    if (chatEndpoint !== "/api/assistant/chat") {
-      try {
-        const localRes = await fetch("/api/assistant/chat", {
-          method: "POST",
-          headers: getByokHeaders(),
-          body: JSON.stringify({ message, history }),
-        });
-        if (localRes.ok) {
-          const data = (await localRes.json()) as { reply: string };
-          if (data.reply) return data.reply;
-        }
-      } catch {
-        // Fall through to offline semantic matcher
+    // Fall through to external API_BASE (e.g. static export) or offline semantic engine
+  }
+
+  if (API_BASE) {
+    try {
+      const res = await fetch(`${API_BASE}/api/assistant/chat`, {
+        method: "POST",
+        headers: getByokHeaders(),
+        body: JSON.stringify({ message, history }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { reply: string };
+        if (data.reply) return data.reply;
       }
+    } catch {
+      // Fall through to offline semantic matcher
     }
   }
 

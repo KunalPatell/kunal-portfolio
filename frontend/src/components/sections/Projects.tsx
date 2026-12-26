@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -41,6 +41,15 @@ export function Projects() {
   const [showAll, setShowAll] = useState(false);
   const [showArch, setShowArch] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedProject]);
 
   const featuredProjects = projects.filter((p) => p.featured);
   const extraCount = projects.length - featuredProjects.length;
@@ -332,12 +341,17 @@ export function Projects() {
             />
 
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#0a0d14] p-6 sm:p-8 shadow-2xl z-10 scrollbar-thin"
             >
               <button
+                type="button"
+                aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
                 className="absolute right-5 top-5 rounded-full border border-white/10 p-2 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
               >
