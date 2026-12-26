@@ -14,11 +14,11 @@ interface RadarBlip {
 }
 
 const BLIPS: RadarBlip[] = [
-  { id: "agentic", name: "Multi-Agent Systems", category: "LangGraph · Sevenforce", angle: 0.65, distance: 0.62, strength: 0.96, pulse: 0 },
-  { id: "vision", name: "Computer Vision", category: "YOLOv8 · Real-Time Edge", angle: 2.35, distance: 0.68, strength: 0.94, pulse: 0 },
-  { id: "fastapi", name: "FastAPI & LLMs", category: "Async Microservices", angle: 3.75, distance: 0.58, strength: 0.98, pulse: 0 },
-  { id: "automation", name: "n8n Automation", category: "Scaled Workflows", angle: 5.35, distance: 0.65, strength: 0.92, pulse: 0 },
-  { id: "rag", name: "Hybrid RAG & Vectors", category: "ChromaDB · Embeddings", angle: 1.55, distance: 0.36, strength: 0.90, pulse: 0 },
+  { id: "agentic", name: "Multi-Agent Systems", category: "LangGraph · Sevenforce", angle: 0.15, distance: 0.65, strength: 0.96, pulse: 0 },
+  { id: "vision", name: "Computer Vision", category: "YOLOv8 · Real-Time Edge", angle: 2.65, distance: 0.68, strength: 0.94, pulse: 0 },
+  { id: "fastapi", name: "FastAPI & LLMs", category: "Async Microservices", angle: 3.75, distance: 0.62, strength: 0.98, pulse: 0 },
+  { id: "automation", name: "n8n Automation", category: "Scaled Workflows", angle: 5.25, distance: 0.65, strength: 0.92, pulse: 0 },
+  { id: "rag", name: "Hybrid RAG & Vectors", category: "ChromaDB · Embeddings", angle: 1.57, distance: 0.55, strength: 0.90, pulse: 0 },
 ];
 
 export function CyberRadar2D() {
@@ -157,12 +157,17 @@ export function CyberRadar2D() {
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Label annotation (flip inward on right half so labels never clip at edge)
-        const onRight = Math.cos(blip.angle) > 0.15;
+        // Label annotation (center bottom blip, flip inward on right half)
         ctx.font = "9px monospace";
-        ctx.textAlign = onRight ? "right" : "left";
         ctx.fillStyle = isPinged ? "#ffffff" : "rgba(158, 216, 255, 0.78)";
-        ctx.fillText(blip.name, onRight ? bx - 7 : bx + 7, by + 3);
+        if (blip.id === "rag") {
+          ctx.textAlign = "center";
+          ctx.fillText(blip.name, bx, by + 13);
+        } else {
+          const onRight = Math.cos(blip.angle) > 0.15;
+          ctx.textAlign = onRight ? "right" : "left";
+          ctx.fillText(blip.name, onRight ? bx - 7 : bx + 7, by + 3);
+        }
       });
       ctx.textAlign = "left";
 
